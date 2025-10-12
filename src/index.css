@@ -66,6 +66,11 @@ html {
 
 	--darkModeTransition:
 		color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+
+	/* heading font fallback */
+	--headingFont:
+		system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+		Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 .dark-theme {
@@ -77,7 +82,7 @@ body {
 	background: var(--backgroundColor);
 	color: var(--textColor);
 
-	transition: --darkModeTransition;
+	transition: var(--darkModeTransition);
 
 	font-family:
 		system-ui,
@@ -310,6 +315,7 @@ ul {
 	place-items: center;
 	cursor: pointer;
 }
+
 .toggle-icon {
 	font-size: 1.5rem;
 	color: var(--textColor);
@@ -320,6 +326,7 @@ ul {
 .title {
 	color: var(--primary-500);
 }
+
 .search-form {
 	width: var(--view-width);
 	max-width: var(--fixed-width);
@@ -341,7 +348,34 @@ ul {
 .search-form .btn {
 	border-radius: 0;
 }
+
 .search-form .btn:hover {
 	background: var(--primary-300);
 	color: var(--black);
+}
+
+/* Gallery */
+
+.image-container {
+	width: var(--view-width);
+	max-width: var(--max-width);
+	margin: 3rem auto;
+	display: grid;
+	gap: 2rem;
+}
+
+.image-container .img {
+	height: 10rem;
+}
+
+@media (min-width: 768px) {
+	.image-container {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 992px) {
+	.image-container {
+		grid-template-columns: 1fr 1fr 1fr;
+	}
 }

@@ -1,17 +1,21 @@
 import { toast } from 'react-toastify';
+import { useGlobalContext } from './context.jsx';
 
 const SearchForm = () => {
+	const { setSearchTerm } = useGlobalContext();
+
 	const handleSubmit = (e) => {
 		e.preventDefault();
 
-		const searchValue = e.target.elements.search.value;
+		const raw = e.target.elements.search.value;
+		const searchValue = raw?.trim();
 		if (!searchValue) {
 			toast.error('Please enter a search term');
-		} else {
-			toast.success(`Searching for ${searchValue}`);
-
-			e.target.elements.search.value = '';
+			return;
 		}
+		setSearchTerm(searchValue);
+		toast.success(`Searching for ${searchValue}`);
+		e.target.elements.search.value = '';
 	};
 
 	return (
